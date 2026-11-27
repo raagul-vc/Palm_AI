@@ -338,16 +338,17 @@ export default function UnifiedBlockIntelligence({
   }, [datasets.harvestProduction, currentBlockId]);
 
   // Canonical Risk Values
-  const riskLevel = String(multiRiskRow?.Multi_Source_Risk_Level || riskRow?.Risk_Level || "LOW").toUpperCase();
+  const riskLevel = String(multiRiskRow?.Multi_Source_Risk_Level || riskRow?.Risk_Level || "UNKNOWN").toUpperCase();
   const riskScore = num(multiRiskRow?.Multi_Source_Risk_Score ?? riskRow?.Risk_Score);
   const actualYield = num(riskRow?.Actual_Yield_t_Ha ?? multiRiskRow?.Actual_Productivity);
   const expectedYield = num(riskRow?.Expected_Yield_t_Ha);
   const yieldGap = num(riskRow?.Yield_Gap_pct ?? multiRiskRow?.Productivity_Deviation_pct);
-  const plantAge = num(riskRow?.Plant_Age_Years, 12);
-  const plantingYear = riskRow?.Planting_Year || "2012";
-  const seedType = riskRow?.Seed_Type || "DxP Hybrid";
-  const areaHa = num(riskRow?.Area_Ha, 36.0);
-  const palmsCount = num(riskRow?.Productive_Palms, 4860);
+  // Missing source values stay missing; never substitute placeholder block attributes.
+  const plantAge = num(riskRow?.Plant_Age_Years);
+  const plantingYear = riskRow?.Planting_Year || "Not recorded";
+  const seedType = riskRow?.Seed_Type || "Not recorded";
+  const areaHa = num(riskRow?.Area_Ha);
+  const palmsCount = num(riskRow?.Productive_Palms);
 
   // Foliar Boron availability check (never display 0 ppm when unrecorded)
   const hasBoronData = nutrientsRow?.B_ppm != null && !isNaN(Number(nutrientsRow?.B_ppm));
@@ -413,6 +414,12 @@ export default function UnifiedBlockIntelligence({
         primaryAction = `Verify field application logs for Block ${currentBlockId} and schedule spot visual inspection of canopy frond coloration.`;
       }
       primaryValidation = "Monitor next harvest cycle delivery slips for bunch weight stability.";
+    } else if (riskLevel === "UNKNOWN") {
+      primaryWhat = "Risk Not Yet Assessed";
+      primaryIndicator = "No screening score is available for this block in the current dataset.";
+      primaryWhy = "A risk level cannot be assigned without recorded yield and nutrient evidence.";
+      primaryAction = `Collect current harvest records and a foliar sample for Block ${currentBlockId} before assigning a risk level.`;
+      primaryValidation = "Re-run screening once the block has recorded yield and nutrient data.";
     } else {
       primaryWhat = "Routine Operational Maintenance";
       primaryIndicator = `Screening score of ${fmt(riskScore, 1)}/100; observed harvest is ${fmt(actualYield)} t/ha.`;
@@ -422,7 +429,7 @@ export default function UnifiedBlockIntelligence({
     }
 
     return [{
-      priority: riskLevel === "HIGH" ? "Critical" : riskLevel === "MEDIUM" ? "Moderate" : "Routine",
+      priority: riskLevel === "HIGH" ? "Critical" : riskLevel === "MEDIUM" ? "Moderate" : riskLevel === "UNKNOWN" ? "Pending" : "Routine",
       risk: primaryWhat,
       title: primaryWhat,
       indicator: primaryIndicator,

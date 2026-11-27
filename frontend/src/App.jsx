@@ -503,19 +503,20 @@ export default function App() {
     const list = Array.from(allIds).map((bid) => {
       const r = riskMap.get(bid) || {};
       const m = multiMap.get(bid) || {};
-      const canonicalLevel = String(m.Multi_Source_Risk_Level || r.Risk_Level || "LOW").toUpperCase();
-      const canonicalScore = num(m.Multi_Source_Risk_Score ?? r.Risk_Score, 0);
+      // Missing source values stay missing (null / "Not recorded"); never substitute estate averages.
+      const canonicalLevel = String(m.Multi_Source_Risk_Level || r.Risk_Level || "UNKNOWN").toUpperCase();
+      const canonicalScore = num(m.Multi_Source_Risk_Score ?? r.Risk_Score);
       const actualYield = num(r.Actual_Yield_t_Ha ?? m.Actual_Productivity);
       const expectedYield = num(r.Expected_Yield_t_Ha);
       const yieldGap = num(r.Yield_Gap_pct ?? m.Productivity_Deviation_pct);
-      const contributor = m.Main_Contributing_Indicators || r.Risk_Contributor || "Balanced";
-      const action = m.Recommended_Action || r.Recommended_Action || "Standard field maintenance";
-      const plantAge = num(r.Plant_Age_Years, 12);
-      const plantingYear = r.Planting_Year || "2012";
-      const seedType = r.Seed_Type || "DxP Hybrid";
-      const areaHa = num(r.Area_Ha, 21.9);
-      const productivePalms = num(r.Productive_Palms, 2599);
-      const palmsPerHa = num(r.Palms_per_Ha, 118.7);
+      const contributor = m.Main_Contributing_Indicators || r.Risk_Contributor || "Not recorded";
+      const action = m.Recommended_Action || r.Recommended_Action || "No recommendation available";
+      const plantAge = num(r.Plant_Age_Years);
+      const plantingYear = r.Planting_Year || "Not recorded";
+      const seedType = r.Seed_Type || "Not recorded";
+      const areaHa = num(r.Area_Ha);
+      const productivePalms = num(r.Productive_Palms);
+      const palmsPerHa = num(r.Palms_per_Ha);
 
       return {
         Block_ID: bid,
@@ -546,10 +547,10 @@ export default function App() {
       area += (b.Area_Ha || 0);
       palms += (b.Productive_Palms || 0);
     });
-    const totalArea = area > 0 ? Number(area.toFixed(1)) : 920.0;
-    const totalPalms = palms > 0 ? Math.round(palms) : 109186;
-    const avgPalmsPerHa = totalArea > 0 ? (totalPalms / totalArea).toFixed(1) : "118.7";
-    const avgAreaPerBlock = totalArea > 0 ? (totalArea / (processedBlocks.length || 42)).toFixed(1) : "21.9";
+    const totalArea = area > 0 ? Number(area.toFixed(1)) : null;
+    const totalPalms = palms > 0 ? Math.round(palms) : null;
+    const avgPalmsPerHa = totalArea && totalPalms ? (totalPalms / totalArea).toFixed(1) : "N/A";
+    const avgAreaPerBlock = totalArea && processedBlocks.length ? (totalArea / processedBlocks.length).toFixed(1) : "N/A";
     return { totalArea, totalPalms, avgPalmsPerHa, avgAreaPerBlock };
   }, [processedBlocks]);
 
@@ -560,16 +561,15 @@ export default function App() {
       const r = b.Risk_Level;
       if (r === "HIGH") high++;
       else if (r === "MEDIUM") medium++;
-      else low++;
+      else if (r === "LOW") low++;
     });
     return { high, medium, low, total: processedBlocks.length || 42 };
   }, [processedBlocks]);
 
   // Mean Yield across estate in 2024
   const meanYield = useMemo(() => {
-    if (!processedBlocks.length) return 17.90;
     const valid = processedBlocks.filter((b) => b.Actual_Yield_t_Ha != null);
-    if (!valid.length) return 17.90;
+    if (!valid.length) return null;
     const sum = valid.reduce((acc, b) => acc + b.Actual_Yield_t_Ha, 0);
     return sum / valid.length;
   }, [processedBlocks]);
@@ -853,7 +853,7 @@ export default function App() {
                   <span className="sidebar-estate-name">{selectedEstate}</span>
                 </div>
                 <div className="sidebar-estate-meta">
-                  <span>Division A · 42 Blocks · {estateTotals.totalArea} Ha</span>
+                  <span>Division A · 42 Blocks · {fmt(estateTotals.totalArea)} Ha</span>
                 </div>
                 <button
                   type="button"
@@ -1084,12 +1084,12 @@ export default function App() {
                       </div>
                       <div className="estate-stat-item">
                         <span className="stat-label">Total Monitored Area</span>
-                        <strong className="stat-val">{estateTotals.totalArea} Ha</strong>
+                        <strong className="stat-val">{fmt(estateTotals.totalArea)} Ha</strong>
                         <span className="stat-sub">{estateTotals.avgAreaPerBlock} Ha avg/block</span>
                       </div>
                       <div className="estate-stat-item">
                         <span className="stat-label">Productive Stand</span>
-                        <strong className="stat-val text-emerald">{estateTotals.totalPalms.toLocaleString()} Palms</strong>
+                        <strong className="stat-val text-emerald">{fmt(estateTotals.totalPalms, 0)} Palms</strong>
                         <span className="stat-sub">{estateTotals.avgPalmsPerHa} palms/ha verified</span>
                       </div>
                       <div className="estate-stat-item">
@@ -1305,7 +1305,7 @@ export default function App() {
               <div className="secondary-metrics-row">
                 <div className="secondary-stat-card">
                   <span className="stat-label">Monitored Area</span>
-                  <strong className="stat-val">{estateTotals.totalArea} Ha</strong>
+                  <strong className="stat-val">{fmt(estateTotals.totalArea)} Ha</strong>
                   <span className="stat-sub">{estateTotals.avgAreaPerBlock} Ha avg/block</span>
                 </div>
                 <div className="secondary-stat-card">
@@ -1315,7 +1315,7 @@ export default function App() {
                 </div>
                 <div className="secondary-stat-card">
                   <span className="stat-label">Productive Stand</span>
-                  <strong className="stat-val text-emerald">{estateTotals.totalPalms.toLocaleString()} Palms</strong>
+                  <strong className="stat-val text-emerald">{fmt(estateTotals.totalPalms, 0)} Palms</strong>
                   <span className="stat-sub">{estateTotals.avgPalmsPerHa} palms/ha</span>
                 </div>
                 <div className="secondary-stat-card">
@@ -1333,7 +1333,11 @@ export default function App() {
                   <span className="overall-level-pill low">LOW PLANTATION RISK BASELINE</span>
                 </div>
                 <p className="overall-summary-text">
-                  <strong>83.3% of operational blocks</strong> (35 of 42) operate in standard cohort yield alignment. Mean 2024 harvest productivity across the plantation is <strong>{fmt(meanYield)} t/ha/yr</strong>. 1 priority block (<strong>B001</strong>, score 70.0/100, nutrient imbalance flagged; peer yield baseline unavailable) requires joint field audit and foliar re-sampling, while 6 medium-risk blocks are queued for potassium balancing.
+                  <strong>{fmt((riskCounts.low / riskCounts.total) * 100)}% of operational blocks</strong> ({riskCounts.low} of {riskCounts.total}) are low risk. Mean 2024 harvest productivity across the plantation is <strong>{fmt(meanYield)} t/ha/yr</strong>.{" "}
+                  {priorityBlocks.filter((b) => b.Risk_Level === "HIGH").map((b) => (
+                    <span key={b.Block_ID}>High-risk block <strong>{b.Block_ID}</strong> (score {fmt(b.Risk_Score, 1)}/100, {b.Main_Contributing_Indicators.toLowerCase()}) requires a joint field audit. </span>
+                  ))}
+                  {riskCounts.medium > 0 && <>{riskCounts.medium} medium-risk block{riskCounts.medium === 1 ? " is" : "s are"} queued for monitoring.</>}
                 </p>
               </div>
 
