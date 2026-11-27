@@ -100,3 +100,15 @@ block_yield = block_yield.sort_values("Risk_Score", ascending=False)
 block_yield.to_csv(OUTPUT_DIR / "block_health_risk.csv", index=False)
 
 print(f"Block health complete. Annual t/ha through {latest_year}; {len(block_yield)} blocks analysed.")
+1. san  san
+2.am    am 
+3.rut   rut 
+4.ur/ks  
+5.dub
+6. bre -
+7. liv-
+8. over-
+9. gosh
+10. noor-
+11. kam
+imp ms

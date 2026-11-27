@@ -259,6 +259,37 @@ class DroneHealthApiTests(unittest.TestCase):
         self.assertEqual(resp_tiny.status_code, 400)
         self.assertIn("too small", resp_tiny.get_json()["error"].lower())
 
+    def test_drone_samples_and_history_endpoints(self):
+        """Test GET /api/drone/samples and GET /api/drone/history endpoints."""
+        # 1. Samples manifest
+        resp_samples = self.client.get("/api/drone/samples")
+        self.assertEqual(resp_samples.status_code, 200)
+        samples = resp_samples.get_json()
+        self.assertIsInstance(samples, list)
+        self.assertGreaterEqual(len(samples), 4)
+
+        for s in samples:
+            self.assertIn("id", s)
+            self.assertIn("filename", s)
+            self.assertIn("title", s)
+            self.assertIn("url", s)
+
+        # 2. Serve first sample image
+        sample_1 = samples[0]
+        resp_img = self.client.get(sample_1["url"])
+        self.assertEqual(resp_img.status_code, 200)
+        self.assertEqual(resp_img.content_type, "image/jpeg")
+        self.assertGreater(len(resp_img.get_data()), 50000)
+        resp_img.close()
+
+        # 3. History endpoint
+        resp_hist = self.client.get("/api/drone/history")
+        self.assertEqual(resp_hist.status_code, 200)
+        hist_data = resp_hist.get_json()
+        self.assertIn("count", hist_data)
+        self.assertIn("history", hist_data)
+        self.assertIsInstance(hist_data["history"], list)
+
 
 if __name__ == "__main__":
     unittest.main()

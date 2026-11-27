@@ -956,6 +956,78 @@ def serve_drone_visualization(filename):
     return send_from_directory(DRONE_VIZ_DIR, filename)
 
 
+# Curated sample aerial survey images for turnkey demonstration inference
+DRONE_CONFUSIONS_DIR = DRONE_DIR / "outputs" / "yolo_error_analysis" / "class_confusions"
+DRONE_SAMPLES = [
+    {
+        "id": "sample-1",
+        "filename": "44000_16000_149_2457_confusion_1.jpg",
+        "title": "Sample 1: Mature Dense Canopy",
+        "description": "High-density mature oil-palm canopy tile from MOPAD Site 2 survey with full vegetative crown cover.",
+        "tag": "Mature Canopy",
+        "category": "Dense Stand",
+        "url": "/api/drone/samples/44000_16000_149_2457_confusion_1.jpg"
+    },
+    {
+        "id": "sample-2",
+        "filename": "44000_16000_191_2091_confusion_2.jpg",
+        "title": "Sample 2: Mixed Growth Canopy",
+        "description": "Varied canopy structure containing mature palms, small replanted crowns, and inter-row ground cover.",
+        "tag": "Mixed Stand",
+        "category": "Mixed Canopy",
+        "url": "/api/drone/samples/44000_16000_191_2091_confusion_2.jpg"
+    },
+    {
+        "id": "sample-3",
+        "filename": "44000_16000_261_2302_confusion_3.jpg",
+        "title": "Sample 3: Plantation Boundary Crop",
+        "description": "Edge boundary showing harvesting access paths, small juvenile crowns, and peripheral vegetation.",
+        "tag": "Boundary Zone",
+        "category": "Boundary Area",
+        "url": "/api/drone/samples/44000_16000_261_2302_confusion_3.jpg"
+    },
+    {
+        "id": "sample-4",
+        "filename": "44000_16000_4_486_confusion_4.jpg",
+        "title": "Sample 4: High Density Overlap",
+        "description": "Dense crown overlap scenario with complex crown boundaries for threshold sensitivity evaluation.",
+        "tag": "Dense Overlap",
+        "category": "High Density",
+        "url": "/api/drone/samples/44000_16000_4_486_confusion_4.jpg"
+    }
+]
+
+# In-memory recent inference history buffer (retains last 25 executions)
+_drone_inference_history = []
+
+
+@app.route("/api/drone/samples", methods=["GET"])
+def drone_samples_data():
+    """Return manifest of curated sample aerial survey crops for demonstration inference."""
+    available = [s for s in DRONE_SAMPLES if (DRONE_CONFUSIONS_DIR / s["filename"]).exists()]
+    return jsonify(available)
+
+
+@app.route("/api/drone/samples/<path:filename>")
+def serve_drone_sample(filename):
+    """Safely serve curated sample aerial survey image files."""
+    if not DRONE_CONFUSIONS_DIR.is_dir():
+        abort(404)
+    candidate = DRONE_CONFUSIONS_DIR / filename
+    if not candidate.is_file():
+        abort(404)
+    return send_from_directory(DRONE_CONFUSIONS_DIR, filename)
+
+
+@app.route("/api/drone/history", methods=["GET"])
+def drone_history_data():
+    """Return recent Drone AI inference execution records."""
+    return jsonify({
+        "count": len(_drone_inference_history),
+        "history": _drone_inference_history
+    })
+
+
 # Reusable YOLO model instance cache
 _drone_yolo_model = None
 
@@ -1006,22 +1078,36 @@ def predict_drone_image():
         }), 200
 
     file = request.files.get("image") or request.files.get("file")
+    sample_param = request.form.get("sample") or (request.json.get("sample") if request.is_json else None)
+
     if not file or not file.filename:
-        return jsonify({
-            "error": "No image file provided. Please submit an image in multipart/form-data under 'image' or 'file'."
-        }), 400
+        if sample_param:
+            match = next((s for s in DRONE_SAMPLES if s["id"] == sample_param or s["filename"] == sample_param), None)
+            if match:
+                sample_path = DRONE_CONFUSIONS_DIR / match["filename"]
+                if sample_path.exists():
+                    filename = match["filename"]
+                    file_bytes = sample_path.read_bytes()
+                else:
+                    return jsonify({"error": f"Sample image file '{match['filename']}' not found on server."}), 404
+            else:
+                return jsonify({"error": f"Unknown sample identifier '{sample_param}'."}), 400
+        else:
+            return jsonify({
+                "error": "No image file provided. Please submit an image in multipart/form-data under 'image' or 'file'."
+            }), 400
+    else:
+        filename = file.filename
+        ext = Path(filename).suffix.lower()
+        if ext not in ALLOWED_IMAGE_EXTENSIONS:
+            return jsonify({
+                "error": f"Unsupported file extension '{ext}'. Supported formats: {', '.join(sorted(ALLOWED_IMAGE_EXTENSIONS))}"
+            }), 400
 
-    filename = file.filename
-    ext = Path(filename).suffix.lower()
-    if ext not in ALLOWED_IMAGE_EXTENSIONS:
-        return jsonify({
-            "error": f"Unsupported file extension '{ext}'. Supported formats: {', '.join(sorted(ALLOWED_IMAGE_EXTENSIONS))}"
-        }), 400
-
-    try:
-        file_bytes = file.read()
-    except Exception as e:
-        return jsonify({"error": f"Unable to read uploaded file stream: {e}"}), 400
+        try:
+            file_bytes = file.read()
+        except Exception as e:
+            return jsonify({"error": f"Unable to read uploaded file stream: {e}"}), 400
 
     if len(file_bytes) == 0:
         return jsonify({"error": "Uploaded file is empty (0 bytes)."}), 400
@@ -1140,7 +1226,30 @@ def predict_drone_image():
         app.logger.warning("Could not generate plotted annotated image: %s", e)
         encoded_image = None
 
+    history_id = f"inf-{len(_drone_inference_history) + 1:04d}"
+    history_record = {
+        "id": history_id,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "filename": filename,
+        "confidence_threshold": conf_val,
+        "dimensions": {"width": orig_width, "height": orig_height},
+        "total_detections": total_detections,
+        "palm_detections": palm_detections,
+        "drone_health_score": drone_health_score,
+        "health_status": health_status,
+        "is_outlier": is_outlier,
+        "healthy_count": healthy_count,
+        "small_count": class_counts.get("Small", 0),
+        "yellow_count": class_counts.get("Yellow", 0),
+        "dead_count": class_counts.get("Dead", 0),
+        "grass_count": class_counts.get("Grass", 0),
+    }
+    _drone_inference_history.insert(0, history_record)
+    if len(_drone_inference_history) > 25:
+        _drone_inference_history.pop()
+
     return jsonify({
+        "history_id": history_id,
         "filename": filename,
         "dimensions": {"width": orig_width, "height": orig_height},
         "confidence_threshold": conf_val,
@@ -1979,9 +2088,6 @@ def api_task_detail(task_id):
         return jsonify({"task": task})
 
     # PATCH: update status or assignment
-    if user["role"] not in ("ADMIN", "MANAGER"):
-        return jsonify({"error": "Forbidden: Requires ADMIN or MANAGER role."}), 403
-
     data = request.get_json(silent=True) or {}
     new_status = data.get("status")
     assigned_to = data.get("assigned_to_user_id")
@@ -1991,6 +2097,16 @@ def api_task_detail(task_id):
             "error": f"Invalid status transition to '{new_status}'. Field submissions must use POST /api/tasks/<task_id>/submit and reviews must use POST /api/tasks/<task_id>/review.",
             "code": "WORKFLOW_VIOLATION"
         }), 400
+
+    if user["role"] == "WORKER":
+        if task.get("assigned_to_user_id") != user["id"]:
+            return jsonify({"error": "Forbidden: Workers may only update tasks assigned to them."}), 403
+        if assigned_to and assigned_to != user["id"]:
+            return jsonify({"error": "Forbidden: Workers cannot reassign tasks."}), 403
+        if new_status and new_status.upper() not in ("IN_PROGRESS", "ASSIGNED"):
+            return jsonify({"error": "Forbidden: Workers can only transition task status to IN_PROGRESS."}), 403
+    elif user["role"] not in ("ADMIN", "MANAGER"):
+        return jsonify({"error": "Forbidden: Requires ADMIN or MANAGER role."}), 403
 
     conn = get_db_connection()
     cur = conn.cursor()

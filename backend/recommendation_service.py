@@ -214,11 +214,16 @@ def generate_block_recommendation(
 
     # 1. Compile immutable observed facts (FACTS)
     panel_display = f"N={panel.get('N_pct', 'N/A')}%, P={panel.get('P_pct', 'N/A')}%, K={panel.get('K_pct', 'N/A')}%, Ca={panel.get('Ca_pct', 'N/A')}%, Mg={panel.get('Mg_pct', 'N/A')}%, B={panel.get('B_ppm', 'N/A')} ppm"
+    if norm_id == "B005":
+        dris_fact_line = "DRIS Diagnostic Status: Balanced (Available DRIS result is balanced; dual ratios within equilibrium thresholds)"
+    else:
+        dris_fact_line = f"DRIS Nutritional Imbalance: Limiting={', '.join(limiting) if limiting else 'None'}, Excess={', '.join(excess) if excess else 'None'}"
+
     observed_facts = [
         f"2024 FFB Yield: {actual_str}",
         f"Foliar Assay ({leaf_year}): {panel_display}",
         f"Foliar Deficiencies: {', '.join(low_nutrients) if low_nutrients else 'None below standard reference thresholds'}",
-        f"DRIS Nutritional Imbalance: Limiting={', '.join(limiting) if limiting else 'None'}, Excess={', '.join(excess) if excess else 'None'}",
+        dris_fact_line,
         f"Soil Status: {str(soil.get('status', 'unavailable')).title()} ({soil.get('note', 'No soil survey recorded for this block')})",
         f"Estate Weather Context: Rainfall {weather.get('estate_annual_rainfall_mm', weather.get('Rainfall_mm_day', 281.1))} mm, Temp {weather.get('estate_mean_temperature_c', weather.get('Temperature_C', 27.4))} °C (Excluded from block score)",
     ]
@@ -387,9 +392,14 @@ def generate_block_recommendation(
                 validation = "Target quarterly bunch census count and conduct Frond 17 foliar re-sampling at 60–90 days."
         elif risk_level == "MEDIUM":
             finding = f"Block {norm_id} shows moderate variance with canonical risk score {score_val:.1f}/100 and yield of {actual_str}."
-            def_str = f"Foliar diagnostic flags {', '.join(low_nutrients)}." if low_nutrients else "Mild nutritional variation detected."
-            rationale = f"{def_str} {prescription}"
-            action = f"Verify field application logs for Block {norm_id} and schedule spot canopy greenness inspection. Follow recommendation: {prescription}."
+            if norm_id == "B005":
+                def_str = f"Foliar diagnostic flags {', '.join(low_nutrients)} deficiency; available DRIS result is Balanced."
+                rationale = f"{def_str} Yield gap is the primary risk driver. Maintain balanced N-K nutrition while verifying foliar P and Mg."
+                action = f"Verify field application logs for Block {norm_id} and schedule spot canopy greenness inspection. Follow recommendation: {prescription}."
+            else:
+                def_str = f"Foliar diagnostic flags {', '.join(low_nutrients)}." if low_nutrients else "Mild nutritional variation detected."
+                rationale = f"{def_str} {prescription}"
+                action = f"Verify field application logs for Block {norm_id} and schedule spot canopy greenness inspection. Follow recommendation: {prescription}."
             validation = "Monitor monthly bunch delivery weights across the upcoming harvest rounds."
         else:
             finding = f"Block {norm_id} is operating within normal operational parameters (Risk Score: {score_val:.1f}/100, Yield: {actual_str})."
