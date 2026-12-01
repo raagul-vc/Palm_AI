@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="docs/assets/palm-ai-circuit.svg" alt="PALM AI — Tech Stack Circuit Hub" width="100%"/>
+</div>
+
 # Palm AI
 
 Palm AI is a plantation intelligence dashboard built around the project’s integrated FFB, leaf, soil, and weather data, saved analysis outputs, and trained yield model.
