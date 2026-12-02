@@ -6,7 +6,7 @@ joblib==1.6.0
 numpy==2.5.3
 pandas==3.0.6
 scikit-learn==1.9.1
-pillow>=10.0.0
+pillow>=13.0.0
 torch
 torchvision
 ultralytics>=8.0.0
