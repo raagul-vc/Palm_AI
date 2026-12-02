@@ -1,272 +1,217 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="PALM AI — Plantation Intelligence Tech Stack Circuit Hub">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-label="PALM AI — Oil Palm Plantation Intelligence">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050911"/>
-      <stop offset="50%" stop-color="#081421"/>
-      <stop offset="100%" stop-color="#051118"/>
+    <linearGradient id="pbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#04100d"/>
+      <stop offset="52%" stop-color="#071b19"/>
+      <stop offset="100%" stop-color="#06131c"/>
     </linearGradient>
-    <radialGradient id="coreGlow" cx="50%" cy="50%" r="48%">
-      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
-      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#050911" stop-opacity="0"/>
+    <radialGradient id="canopyGlow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.30"/>
+      <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#04100d" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="chipBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="scanBeam" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38"/>
+      <stop offset="70%" stop-color="#34d399" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="frondL" x1="100%" y1="50%" x2="0%" y2="20%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="frondR" x1="0%" y1="50%" x2="100%" y2="20%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#451a03"/>
+      <stop offset="50%" stop-color="#78350f"/>
+      <stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+    <linearGradient id="hudBorder" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#34d399"/>
       <stop offset="50%" stop-color="#38bdf8"/>
       <stop offset="100%" stop-color="#fbbf24"/>
     </linearGradient>
-    <linearGradient id="viteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#41d1ff"/>
-      <stop offset="100%" stop-color="#bd34fe"/>
-    </linearGradient>
-    <pattern id="pcbGrid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1e293b" stroke-width="0.65" stroke-opacity="0.42"/>
-      <circle cx="0" cy="0" r="0.9" fill="#334155" fill-opacity="0.45"/>
+    <pattern id="topoGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#134e4a" stroke-width="0.6" stroke-opacity="0.32"/>
     </pattern>
-    <filter id="glow" x="-35%" y="-35%" width="170%" height="170%">
-      <feGaussianBlur stdDeviation="2.6" result="blur"/>
+    <filter id="pglow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
     <style>
-      .t-base { fill: none; stroke: #173247; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-      .t-thin { fill: none; stroke: #112638; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
-      .sig-em {
-        fill: none; stroke: #34d399; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
-        stroke-dasharray: 24 220; animation: f1 3.2s linear infinite; filter: url(#glow);
-      }
-      .sig-cyan {
-        fill: none; stroke: #38bdf8; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
-        stroke-dasharray: 22 220; animation: f2 3.6s linear infinite; filter: url(#glow);
-      }
-      .sig-am {
-        fill: none; stroke: #fbbf24; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round;
-        stroke-dasharray: 20 220; animation: f1 4.0s linear infinite; filter: url(#glow);
-      }
-      .sig-vi {
-        fill: none; stroke: #a78bfa; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round;
-        stroke-dasharray: 20 220; animation: f2 3.9s linear infinite; filter: url(#glow);
-      }
-      .led-a { animation: pulse 2.2s ease-in-out infinite; }
-      .led-b { animation: pulse 2.2s ease-in-out 1.1s infinite; }
-      .lbl {
-        fill: #cbd5e1; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 11.5px; font-weight: 700; letter-spacing: 0.6px; text-anchor: middle;
-      }
-      @keyframes f1 { from { stroke-dashoffset: 244; } to { stroke-dashoffset: 0; } }
-      @keyframes f2 { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 244; } }
-      @keyframes pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .sans { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+      .pulse { animation: beat 2.6s ease-in-out infinite; }
+      .scanline { animation: scanY 3.6s ease-in-out infinite; }
+      .drone-hover { animation: hoverY 3.2s ease-in-out infinite; }
+      @keyframes beat { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+      @keyframes scanY { 0%, 100% { transform: translateY(0px); opacity: 0.4; } 50% { transform: translateY(155px); opacity: 0.95; } }
+      @keyframes hoverY { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
     </style>
   </defs>
 
-  <!-- Motherboard Canvas -->
-  <rect width="1200" height="560" rx="18" fill="url(#bg)"/>
-  <rect width="1200" height="560" rx="18" fill="url(#pcbGrid)"/>
-  <ellipse cx="600" cy="280" rx="440" ry="230" fill="url(#coreGlow)"/>
-  <rect x="1.5" y="1.5" width="1197" height="557" rx="17" fill="none" stroke="#1e3a4c" stroke-width="1.5"/>
+  <!-- Canvas -->
+  <rect width="1200" height="460" rx="18" fill="url(#pbg)"/>
+  <rect width="1200" height="460" rx="18" fill="url(#topoGrid)"/>
+  <rect x="1.5" y="1.5" width="1197" height="457" rx="17" fill="none" stroke="#134e4a" stroke-width="1.5"/>
 
-  <!-- Subtle Background Corner Traces -->
+  <!-- Left Scene: Oil Palm Tree + Drone Multispectral Scan -->
   <g>
-    <path class="t-thin" d="M 28 60 H 90 L 116 86 V 130"/>
-    <path class="t-thin" d="M 28 500 H 90 L 116 474 V 430"/>
-    <path class="t-thin" d="M 1172 60 H 1110 L 1084 86 V 130"/>
-    <path class="t-thin" d="M 1172 500 H 1110 L 1084 474 V 430"/>
-    <path class="t-thin" d="M 270 36 H 385 L 415 66"/>
-    <path class="t-thin" d="M 930 36 H 815 L 785 66"/>
-    <path class="t-thin" d="M 270 524 H 385 L 415 494"/>
-    <path class="t-thin" d="M 930 524 H 815 L 785 494"/>
-    <circle cx="28" cy="60" r="3" fill="#1e3a4c"/><circle cx="1172" cy="60" r="3" fill="#1e3a4c"/>
-    <circle cx="28" cy="500" r="3" fill="#1e3a4c"/><circle cx="1172" cy="500" r="3" fill="#1e3a4c"/>
-  </g>
+    <ellipse cx="255" cy="235" rx="220" ry="190" fill="url(#canopyGlow)"/>
 
-  <!-- Main Connecting PCB Traces from Tech Nodes to Central CPU -->
-  <g>
-    <!-- Python (Top-Left) -> CPU Top -->
-    <path class="t-base" d="M 480 112 V 156 L 512 188 V 205"/>
-    <path class="sig-cyan" d="M 480 112 V 156 L 512 188 V 205"/>
+    <!-- Ground Horizon & Terrain Rings -->
+    <ellipse cx="255" cy="404" rx="165" ry="18" fill="#06201a" stroke="#10b981" stroke-opacity="0.35" stroke-width="1.2"/>
+    <ellipse cx="255" cy="404" rx="105" ry="10" fill="none" stroke="#34d399" stroke-opacity="0.25" stroke-dasharray="4 5"/>
 
-    <!-- PyTorch (Top-Right) -> CPU Top -->
-    <path class="t-base" d="M 720 112 V 156 L 688 188 V 205"/>
-    <path class="sig-am" d="M 720 112 V 156 L 688 188 V 205"/>
-
-    <!-- YOLO11 (Left-Top) -> CPU Left -->
-    <path class="t-base" d="M 216 142 H 314 L 368 196 V 240 H 420"/>
-    <path class="sig-em" d="M 216 142 H 314 L 368 196 V 240 H 420"/>
-
-    <!-- scikit-learn (Left-Mid) -> CPU Left -->
-    <path class="t-base" d="M 168 280 H 420"/>
-    <path class="sig-am" d="M 168 280 H 420"/>
-
-    <!-- Pandas (Left-Bot) -> CPU Left -->
-    <path class="t-base" d="M 216 418 H 314 L 368 364 V 320 H 420"/>
-    <path class="sig-vi" d="M 216 418 H 314 L 368 364 V 320 H 420"/>
-
-    <!-- Flask (Right-Top) -> CPU Right -->
-    <path class="t-base" d="M 984 142 H 886 L 832 196 V 240 H 780"/>
-    <path class="sig-em" d="M 984 142 H 886 L 832 196 V 240 H 780"/>
-
-    <!-- React (Right-Mid) -> CPU Right -->
-    <path class="t-base" d="M 1032 280 H 780"/>
-    <path class="sig-cyan" d="M 1032 280 H 780"/>
-
-    <!-- Vite (Right-Bot) -> CPU Right -->
-    <path class="t-base" d="M 984 418 H 886 L 832 364 V 320 H 780"/>
-    <path class="sig-vi" d="M 984 418 H 886 L 832 364 V 320 H 780"/>
-
-    <!-- PostgreSQL (Bot-Left) -> CPU Bottom -->
-    <path class="t-base" d="M 480 448 V 404 L 512 372 V 355"/>
-    <path class="sig-cyan" d="M 480 448 V 404 L 512 372 V 355"/>
-
-    <!-- Docker (Bot-Right) -> CPU Bottom -->
-    <path class="t-base" d="M 720 448 V 404 L 688 372 V 355"/>
-    <path class="sig-em" d="M 720 448 V 404 L 688 372 V 355"/>
-
-    <!-- Mid-route solder vias -->
-    <circle cx="314" cy="142" r="3.5" fill="#081421" stroke="#34d399" stroke-width="1.6"/>
-    <circle cx="290" cy="280" r="3.5" fill="#081421" stroke="#fbbf24" stroke-width="1.6"/>
-    <circle cx="314" cy="418" r="3.5" fill="#081421" stroke="#a78bfa" stroke-width="1.6"/>
-    <circle cx="886" cy="142" r="3.5" fill="#081421" stroke="#34d399" stroke-width="1.6"/>
-    <circle cx="910" cy="280" r="3.5" fill="#081421" stroke="#38bdf8" stroke-width="1.6"/>
-    <circle cx="886" cy="418" r="3.5" fill="#081421" stroke="#a78bfa" stroke-width="1.6"/>
-  </g>
-
-  <!-- Central CPU: PALM AI -->
-  <g>
-    <g stroke="#34d399" stroke-width="2.2" stroke-opacity="0.65">
-      <line x1="465" y1="194" x2="465" y2="205"/><line x1="512" y1="194" x2="512" y2="205"/>
-      <line x1="556" y1="194" x2="556" y2="205"/><line x1="600" y1="194" x2="600" y2="205"/>
-      <line x1="644" y1="194" x2="644" y2="205"/><line x1="688" y1="194" x2="688" y2="205"/>
-      <line x1="735" y1="194" x2="735" y2="205"/>
-
-      <line x1="465" y1="355" x2="465" y2="366"/><line x1="512" y1="355" x2="512" y2="366"/>
-      <line x1="556" y1="355" x2="556" y2="366"/><line x1="600" y1="355" x2="600" y2="366"/>
-      <line x1="644" y1="355" x2="644" y2="366"/><line x1="688" y1="355" x2="688" y2="366"/>
-      <line x1="735" y1="355" x2="735" y2="366"/>
-
-      <line x1="409" y1="240" x2="420" y2="240"/><line x1="409" y1="280" x2="420" y2="280"/>
-      <line x1="409" y1="320" x2="420" y2="320"/>
-      <line x1="780" y1="240" x2="791" y2="240"/><line x1="780" y1="280" x2="791" y2="280"/>
-      <line x1="780" y1="320" x2="791" y2="320"/>
+    <!-- UAV Drone & Scan Cone -->
+    <g class="drone-hover">
+      <polygon points="255,66 118,242 392,242" fill="url(#scanBeam)"/>
+      <!-- Drone Body -->
+      <line x1="228" y1="54" x2="282" y2="54" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="228" cy="50" rx="13" ry="2.5" fill="#7dd3fc" opacity="0.8"/>
+      <ellipse cx="282" cy="50" rx="13" ry="2.5" fill="#7dd3fc" opacity="0.8"/>
+      <rect x="242" y="51" width="26" height="10" rx="4" fill="#0c2030" stroke="#38bdf8" stroke-width="1.6"/>
+      <circle cx="255" cy="63" r="3" fill="#34d399" filter="url(#pglow)"/>
     </g>
 
-    <rect x="420" y="205" width="360" height="150" rx="16" fill="#07101c" fill-opacity="0.96" stroke="url(#chipBorder)" stroke-width="2.2"/>
-    <rect x="429" y="214" width="342" height="132" rx="11" fill="none" stroke="#1e3a4c" stroke-width="1"/>
+    <!-- Scanning Laser Line -->
+    <line x1="120" y1="150" x2="390" y2="150" stroke="#34d399" stroke-width="1.4" stroke-dasharray="6 4" class="scanline" filter="url(#pglow)"/>
 
-    <circle cx="443" cy="228" r="3" fill="#34d399" class="led-a"/>
-    <circle cx="757" cy="228" r="3" fill="#38bdf8" class="led-b"/>
-    <circle cx="443" cy="332" r="3" fill="#38bdf8" class="led-b"/>
-    <circle cx="757" cy="332" r="3" fill="#fbbf24" class="led-a"/>
+    <!-- Detection Bounding Brackets around Palm Crown -->
+    <g stroke="#38bdf8" stroke-width="2" fill="none" opacity="0.85">
+      <path d="M 98 158 V 136 H 122"/>
+      <path d="M 412 158 V 136 H 388"/>
+      <path d="M 98 310 V 332 H 122"/>
+      <path d="M 412 310 V 332 H 388"/>
+    </g>
 
-    <text x="600" y="242" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="2.2">
-      SYS // MULTI-SOURCE PLANTATION ENGINE
+    <!-- Oil Palm Trunk (with diamond leaf-base texture) -->
+    <path d="M 244 218 L 236 404 H 274 L 266 218 Z" fill="url(#trunkGrad)" stroke="#92400e" stroke-width="1.2"/>
+    <g stroke="#b45309" stroke-width="1.1" opacity="0.55">
+      <path d="M 243 245 L 255 253 L 267 245" fill="none"/>
+      <path d="M 242 268 L 255 276 L 268 268" fill="none"/>
+      <path d="M 241 292 L 255 300 L 269 292" fill="none"/>
+      <path d="M 240 316 L 255 324 L 270 316" fill="none"/>
+      <path d="M 239 340 L 255 348 L 271 340" fill="none"/>
+      <path d="M 238 364 L 255 372 L 272 364" fill="none"/>
+      <path d="M 237 386 L 255 394 L 273 386" fill="none"/>
+    </g>
+
+    <!-- Fresh Fruit Bunches (FFB) in Crown -->
+    <g filter="url(#pglow)">
+      <ellipse cx="239" cy="226" rx="11" ry="14" fill="#f59e0b" stroke="#fbbf24" stroke-width="1.2"/>
+      <ellipse cx="271" cy="226" rx="11" ry="14" fill="#ea580c" stroke="#fb923c" stroke-width="1.2"/>
+      <ellipse cx="255" cy="233" rx="10" ry="12" fill="#d97706" stroke="#fcd34d" stroke-width="1.2"/>
+      <!-- Tiny fruitlet texture dots -->
+      <circle cx="236" cy="223" r="1.8" fill="#fef3c7" opacity="0.7"/>
+      <circle cx="242" cy="229" r="1.8" fill="#fef3c7" opacity="0.7"/>
+      <circle cx="268" cy="223" r="1.8" fill="#fed7aa" opacity="0.7"/>
+      <circle cx="274" cy="229" r="1.8" fill="#fed7aa" opacity="0.7"/>
+      <circle cx="255" cy="231" r="1.8" fill="#fef3c7" opacity="0.7"/>
+    </g>
+
+    <!-- Lush Oil Palm Fronds (Left, Right, Upper, Center) -->
+    <g stroke-linecap="round">
+      <!-- Left Upper Frond -->
+      <path d="M 255 212 Q 195 142 122 162 Q 186 168 252 216 Z" fill="url(#frondL)" opacity="0.95"/>
+      <!-- Left Mid Frond -->
+      <path d="M 252 216 Q 170 186 104 228 Q 178 214 250 220 Z" fill="#059669"/>
+      <!-- Left Lower Frond -->
+      <path d="M 250 220 Q 178 232 126 286 Q 192 252 252 224 Z" fill="#047857"/>
+
+      <!-- Right Upper Frond -->
+      <path d="M 255 212 Q 315 142 388 162 Q 324 168 258 216 Z" fill="url(#frondR)" opacity="0.95"/>
+      <!-- Right Mid Frond -->
+      <path d="M 258 216 Q 340 186 406 228 Q 332 214 260 220 Z" fill="#059669"/>
+      <!-- Right Lower Frond -->
+      <path d="M 260 220 Q 332 232 384 286 Q 318 252 258 224 Z" fill="#047857"/>
+
+      <!-- Top Arching Fronds -->
+      <path d="M 255 210 Q 225 130 182 114 Q 218 152 253 212 Z" fill="#34d399"/>
+      <path d="M 255 210 Q 285 130 328 114 Q 292 152 257 212 Z" fill="#34d399"/>
+      <path d="M 255 210 Q 255 136 255 104 Q 264 152 258 212 Z" fill="#6ee7b7" opacity="0.9"/>
+
+      <!-- Leaflet Ribs -->
+      <g stroke="#a7f3d0" stroke-width="1" opacity="0.55">
+        <line x1="210" y1="175" x2="195" y2="152"/><line x1="185" y1="164" x2="168" y2="146"/>
+        <line x1="160" y1="158" x2="142" y2="148"/>
+        <line x1="300" y1="175" x2="315" y2="152"/><line x1="325" y1="164" x2="342" y2="146"/>
+        <line x1="350" y1="158" x2="368" y2="148"/>
+      </g>
+    </g>
+
+    <!-- Detection & Spectral Tag Overlays -->
+    <rect x="74" y="98" width="138" height="22" rx="5" fill="#081e29" stroke="#38bdf8" stroke-width="1.1"/>
+    <text x="143" y="113" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="700" class="mono">PALM CROWN · 0.98</text>
+    <circle cx="271" cy="226" r="18" fill="none" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="3 3" class="pulse"/>
+    <rect x="292" y="294" width="118" height="22" rx="6" fill="#091f1b" stroke="#fbbf24" stroke-opacity="0.7"/>
+    <text x="351" y="309" text-anchor="middle" fill="#fcd34d" font-size="10" font-weight="700" class="mono">FFB · NDVI 0.89</text>
+  </g>
+
+  <!-- Right Side: PALM AI Telemetry HUD -->
+  <g>
+    <rect x="492" y="38" width="664" height="384" rx="16" fill="#061318" fill-opacity="0.93" stroke="url(#hudBorder)" stroke-width="1.6"/>
+    <rect x="502" y="48" width="644" height="364" rx="11" fill="none" stroke="#134e4a" stroke-width="1" stroke-opacity="0.75"/>
+
+    <!-- Header -->
+    <circle cx="526" cy="74" r="4.5" fill="#34d399" class="pulse"/>
+    <text x="540" y="78" fill="#34d399" font-size="11" font-weight="700" letter-spacing="2" class="mono">
+      AGRITECH // MULTI-SOURCE PLANTATION ENGINE
     </text>
-    <text x="600" y="294" text-anchor="middle" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="46" font-weight="800" letter-spacing="1.5">
+
+    <!-- Title -->
+    <text x="524" y="136" fill="#f8fafc" font-size="48" font-weight="800" letter-spacing="0.5" class="sans">
       PALM <tspan fill="#34d399">AI</tspan>
     </text>
-    <text x="600" y="324" text-anchor="middle" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500">
-      Agronomic Risk · Yield Forecast · RGB &amp; Multispectral UAV
+    <text x="526" y="168" fill="#94a3b8" font-size="14.5" font-weight="500" class="sans">
+      Agronomic block risk, yield forecast &amp; RGB / multispectral UAV analytics
     </text>
-  </g>
 
-  <!-- 1. PYTHON (480, 74) -->
-  <g transform="translate(480, 74)">
-    <circle r="38" fill="#081320" stroke="#1e4d6b" stroke-width="1.5"/>
-    <circle r="32" fill="#0b1828" stroke="#38bdf8" stroke-width="1.8"/>
-    <path d="M -1 -14 C -8 -14 -9 -10 -9 -6 H 1 V -4 H -12 C -15 -4 -16 0 -16 4 C -16 9 -14 12 -10 12 H -6 V 7 C -6 3 -3 1 1 1 H 7 C 10 1 12 -1 12 -4 V -10 C 12 -13 8 -14 -1 -14 Z" fill="#38bdf8"/>
-    <path d="M 1 14 C 8 14 9 10 9 6 H -1 V 4 H 12 C 15 4 16 0 16 -4 C 16 -9 14 -12 10 -12 H 6 V -7 C 6 -3 3 -1 -1 -1 H -7 C -10 -1 -12 1 -12 4 V 10 C -12 13 -8 14 1 14 Z" fill="#fbbf24"/>
-    <circle cx="-4" cy="-9" r="1.7" fill="#0b1828"/><circle cx="4" cy="9" r="1.7" fill="#0b1828"/>
-    <text y="-47" class="lbl">PYTHON</text>
-  </g>
+    <line x1="524" y1="190" x2="1124" y2="190" stroke="#134e4a" stroke-width="1"/>
 
-  <!-- 2. PYTORCH (720, 74) -->
-  <g transform="translate(720, 74)">
-    <circle r="38" fill="#081320" stroke="#4c2c24" stroke-width="1.5"/>
-    <circle r="32" fill="#0b1828" stroke="#f97316" stroke-width="1.8"/>
-    <path d="M 7 -11 A 13 13 0 1 1 -9 -7 L -5 -3 A 8 8 0 1 0 7 -5 V -11 Z" fill="#f97316"/>
-    <circle cx="5" cy="-14" r="2.6" fill="#fbbf24"/>
-    <text y="-47" class="lbl">PYTORCH</text>
-  </g>
+    <!-- 3 Pillar Cards -->
+    <rect x="524" y="210" width="190" height="122" rx="10" fill="#081b1e" stroke="#134e4a"/>
+    <text x="540" y="236" fill="#34d399" font-size="10.5" font-weight="700" letter-spacing="1" class="mono">PILLAR 01</text>
+    <text x="540" y="262" fill="#f1f5f9" font-size="15" font-weight="700" class="sans">Agronomic Risk</text>
+    <text x="540" y="286" fill="#94a3b8" font-size="12" class="sans">42 Plantation Blocks</text>
+    <text x="540" y="306" fill="#6ee7b7" font-size="11.5" font-weight="600" class="mono">Yield · Foliar · DRIS</text>
 
-  <!-- 3. YOLO11 / DRONE CV (176, 142) -->
-  <g transform="translate(176, 142)">
-    <circle r="38" fill="#081320" stroke="#1b4d4a" stroke-width="1.5"/>
-    <circle r="32" fill="#0b1828" stroke="#34d399" stroke-width="1.8"/>
-    <rect x="-13" y="-13" width="26" height="26" rx="4" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="6 4"/>
-    <circle r="6" fill="none" stroke="#38bdf8" stroke-width="2"/>
-    <circle r="2.2" fill="#34d399"/>
-    <text y="54" class="lbl">YOLO11 UAV</text>
-  </g>
+    <rect x="729" y="210" width="190" height="122" rx="10" fill="#081b1e" stroke="#164e63"/>
+    <text x="745" y="236" fill="#38bdf8" font-size="10.5" font-weight="700" letter-spacing="1" class="mono">PILLAR 02</text>
+    <text x="745" y="262" fill="#f1f5f9" font-size="15" font-weight="700" class="sans">RGB Drone UAV</text>
+    <text x="745" y="286" fill="#94a3b8" font-size="12" class="sans">Crown Health Model</text>
+    <text x="745" y="306" fill="#7dd3fc" font-size="11.5" font-weight="600" class="mono">YOLO11 · 0.98 mAP50</text>
 
-  <!-- 4. SCIKIT-LEARN (128, 280) -->
-  <g transform="translate(128, 280)">
-    <circle r="38" fill="#081320" stroke="#4d381d" stroke-width="1.5"/>
-    <circle r="32" fill="#0b1828" stroke="#fbbf24" stroke-width="1.8"/>
-    <circle cx="-5" cy="4" r="10" fill="#f97316" fill-opacity="0.9"/>
-    <circle cx="7" cy="-5" r="8" fill="#38bdf8" fill-opacity="0.9"/>
-    <text y="54" class="lbl">SCIKIT-LEARN</text>
-  </g>
+    <rect x="934" y="210" width="190" height="122" rx="10" fill="#081b1e" stroke="#4d381d"/>
+    <text x="950" y="236" fill="#fbbf24" font-size="10.5" font-weight="700" letter-spacing="1" class="mono">PILLAR 03</text>
+    <text x="950" y="262" fill="#f1f5f9" font-size="15" font-weight="700" class="sans">Multispectral UAV</text>
+    <text x="950" y="286" fill="#94a3b8" font-size="12" class="sans">5-Band Canopy Vigour</text>
+    <text x="950" y="306" fill="#fde68a" font-size="11.5" font-weight="600" class="mono">NDVI · NDRE · MHS</text>
 
-  <!-- 5. PANDAS (176, 418) -->
-  <g transform="translate(176, 418)">
-    <circle r="38" fill="#081320" stroke="#3b2f63" stroke-width="1.5"/>
-    <circle r="32" fill="#0b1828" stroke="#a78bfa" stroke-width="1.8"/>
-    <rect x="-10" y="-14" width="4.5" height="16" rx="1.5" fill="#e2e8f0"/>
-    <rect x="-10" y="5" width="4.5" height="9" rx="1.5" fill="#fbbf24"/>
-    <rect x="-2" y="-14" width="4.5" height="9" rx="1.5" fill="#38bdf8"/>
-    <rect x="-2" y="-2" width="4.5" height="16" rx="1.5" fill="#e2e8f0"/>
-    <rect x="6" y="-10" width="4.5" height="22" rx="1.5" fill="#a78bfa"/>
-    <text y="54" class="lbl">PANDAS</text>
-  </g>
+    <!-- Bottom Tech Strip -->
+    <g font-size="11" font-weight="600" class="mono">
+      <rect x="524" y="354" width="76" height="26" rx="13" fill="#0b2428" stroke="#34d399" stroke-opacity="0.45"/>
+      <text x="562" y="371" text-anchor="middle" fill="#6ee7b7">Python</text>
 
-  <!-- 6. FLASK (1024, 142) -->
-  <g transform="translate(1024, 142)">
-    <circle r="38" fill="#081320" stroke="#154d47" stroke-width="1.5"/>
-    <circle r="32" fill="#0b1828" stroke="#34d399" stroke-width="1.8"/>
-    <path d="M -4 -13 H 4 M -2 -13 V -5 L -11 10 C -12 12 -10 14 -8 14 H 8 C 10 14 12 12 11 10 L 2 -5 V -13" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M -7 6 H 7" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
-    <text y="54" class="lbl">FLASK</text>
-  </g>
+      <rect x="610" y="354" width="70" height="26" rx="13" fill="#0b2428" stroke="#34d399" stroke-opacity="0.45"/>
+      <text x="645" y="371" text-anchor="middle" fill="#6ee7b7">Flask</text>
 
-  <!-- 7. REACT (1072, 280) -->
-  <g transform="translate(1072, 280)">
-    <circle r="38" fill="#081320" stroke="#1e4d6b" stroke-width="1.5"/>
-    <circle r="32" fill="#0b1828" stroke="#38bdf8" stroke-width="1.8"/>
-    <ellipse rx="16" ry="6.2" fill="none" stroke="#61dafb" stroke-width="1.8"/>
-    <ellipse rx="16" ry="6.2" transform="rotate(60)" fill="none" stroke="#61dafb" stroke-width="1.8"/>
-    <ellipse rx="16" ry="6.2" transform="rotate(120)" fill="none" stroke="#61dafb" stroke-width="1.8"/>
-    <circle r="3.2" fill="#61dafb"/>
-    <text y="54" class="lbl">REACT</text>
-  </g>
+      <rect x="690" y="354" width="70" height="26" rx="13" fill="#0b2030" stroke="#38bdf8" stroke-opacity="0.45"/>
+      <text x="725" y="371" text-anchor="middle" fill="#7dd3fc">React</text>
 
-  <!-- 8. VITE (1024, 418) -->
-  <g transform="translate(1024, 418)">
-    <circle r="38" fill="#081320" stroke="#3b2f63" stroke-width="1.5"/>
-    <circle r="32" fill="#0b1828" stroke="#a78bfa" stroke-width="1.8"/>
-    <polygon points="-14,-11 0,15 14,-11 3,-8 -3,-8" fill="url(#viteGrad)"/>
-    <polygon points="3,-14 -3,-1 1,-1 -1,9 8,-5 2,-5" fill="#fbbf24"/>
-    <text y="54" class="lbl">VITE</text>
-  </g>
+      <rect x="770" y="354" width="84" height="26" rx="13" fill="#1e1714" stroke="#f97316" stroke-opacity="0.45"/>
+      <text x="812" y="371" text-anchor="middle" fill="#fdba74">PyTorch</text>
 
-  <!-- 9. POSTGRESQL (480, 486) -->
-  <g transform="translate(480, 486)">
-    <circle r="38" fill="#081320" stroke="#1e4d6b" stroke-width="1.5"/>
-    <circle r="32" fill="#0b1828" stroke="#38bdf8" stroke-width="1.8"/>
-    <ellipse cx="0" cy="-9" rx="12" ry="4.5" fill="#38bdf8"/>
-    <path d="M -12 -9 V 9 C -12 11.8 12 11.8 12 9 V -9" fill="none" stroke="#38bdf8" stroke-width="2"/>
-    <path d="M -12 -1 C -12 1.8 12 1.8 12 -1" fill="none" stroke="#7dd3fc" stroke-width="1.6"/>
-    <path d="M -12 5 C -12 7.8 12 7.8 12 5" fill="none" stroke="#7dd3fc" stroke-width="1.6"/>
-    <text y="54" class="lbl">POSTGRESQL</text>
-  </g>
+      <rect x="864" y="354" width="114" height="26" rx="13" fill="#1a180d" stroke="#fbbf24" stroke-opacity="0.45"/>
+      <text x="921" y="371" text-anchor="middle" fill="#fde68a">scikit-learn</text>
 
-  <!-- 10. DOCKER (720, 486) -->
-  <g transform="translate(720, 486)">
-    <circle r="38" fill="#081320" stroke="#1b4d4a" stroke-width="1.5"/>
-    <circle r="32" fill="#0b1828" stroke="#34d399" stroke-width="1.8"/>
-    <rect x="-11" y="-6" width="5" height="5" fill="#38bdf8"/><rect x="-4" y="-6" width="5" height="5" fill="#38bdf8"/><rect x="3" y="-6" width="5" height="5" fill="#38bdf8"/>
-    <rect x="-4" y="-12" width="5" height="5" fill="#34d399"/><rect x="3" y="-12" width="5" height="5" fill="#34d399"/>
-    <path d="M -14 1 H 13 C 13 8 7 12 -2 12 C -10 12 -14 7 -14 1 Z" fill="#38bdf8"/>
-    <text y="54" class="lbl">DOCKER</text>
+      <rect x="988" y="354" width="106" height="26" rx="13" fill="#0b2030" stroke="#38bdf8" stroke-opacity="0.45"/>
+      <text x="1041" y="371" text-anchor="middle" fill="#7dd3fc">PostgreSQL</text>
+    </g>
   </g>
 </svg>
